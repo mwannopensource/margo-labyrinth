@@ -1,0 +1,20 @@
+services:
+  margo-labyrinth:
+    build: .
+    container_name: margo-labyrinth
+    restart: unless-stopped
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 128m
+    cpus: "0.50"
+    environment:
+      MARGO_LABYRINTH_SECRET: "${MARGO_LABYRINTH_SECRET:?Set MARGO_LABYRINTH_SECRET (32+ hex chars)}"
+      MARGO_PREFIX: "/_labyrinth"
+      MARGO_LOG_FILE: "/var/log/margo-labyrinth/events.jsonl"
+    ports:
+      - "127.0.0.1:8088:8088"
+    volumes:
+      - ./logs:/var/log/margo-labyrinth

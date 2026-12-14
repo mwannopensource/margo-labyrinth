@@ -1,0 +1,23 @@
+# Drop-in Caddy snippet for Margo Labyrinth
+# 1. Add `Disallow: /_labyrinth/` to your site's robots.txt
+# 2. Place one visually hidden link in your HTML:
+#    <a href="/_labyrinth/archive-chronicle/canonical-namespace-d1-a1b2c3d4/" rel="nofollow" aria-hidden="true" tabindex="-1" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden">Archive</a>
+
+(margo_labyrinth_guard) {
+	@labyrinth_traps {
+		path /_labyrinth* /.env /.env.* /.git/* /wp-config.php
+	}
+	handle @labyrinth_traps {
+		reverse_proxy 127.0.0.1:8088 {
+			header_up X-Forwarded-For {remote_host}
+			header_up Host {http.request.host}
+		}
+	}
+}
+
+example.com {
+	import margo_labyrinth_guard
+
+	# Your real website or backend app stays fast and untouched:
+	reverse_proxy 127.0.0.1:3000
+}

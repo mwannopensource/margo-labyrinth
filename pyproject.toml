@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "margo-labyrinth"
+version = "0.1.0"
+description = "Zero-LLM, stdlib-only asyncio AI scraper labyrinth, deterministic per-IP HMAC honeytokens, and Postgres wire-protocol decoy tarpit."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [{ name = "Wannlabs", email = "hello@wannlabs.com" }]
+keywords = ["security", "honeypot", "tarpit", "honeytokens", "asyncio", "caddy", "deception", "cybersecurity"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: System Administrators",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+  "Topic :: Internet :: WWW/HTTP",
+]
+
+[project.urls]
+Homepage = "https://wannlabs.com/margo/"
+Research = "https://wannlabs.com/research/"
+Repository = "https://github.com/mwannopensource/margo-labyrinth"
+
+[project.scripts]
+margo-labyrinth = "margo_labyrinth.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["margo_labyrinth*"]
